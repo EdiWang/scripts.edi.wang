@@ -108,6 +108,43 @@
       ]
     },
     {
+      "name": "disable-telemetry.sh",
+      "platform": "Linux",
+      "shell": "Bash",
+      "path": "disable-telemetry.sh",
+      "description": "Disables Ubuntu Server telemetry and promotional messaging for 24.04 or newer, including crash reporting, ubuntu-report, popularity-contest, MOTD news, Ubuntu Pro APT/MOTD messages, and Landscape client services.",
+      "parameters": [
+        "--dry-run: prints actions without changing the system.",
+        "--purge: removes installed telemetry-related packages after disabling their configuration and services.",
+        "--purge-pro-client: with --purge, also removes Ubuntu Pro client packages; use only when the server does not rely on Pro, ESM, Livepatch, FIPS, or related services."
+      ],
+      "requirements": [
+        "Ubuntu Server 24.04 or newer.",
+        "Run as root or with sudo available.",
+        "systemd for service disabling.",
+        "apt-get and dpkg-query when using --purge."
+      ],
+      "requiresAdmin": true,
+      "usage": [
+        {
+          "title": "Disable telemetry",
+          "command": "curl -fsSL https://scripts.edi.wang/disable-telemetry.sh | sudo bash"
+        },
+        {
+          "title": "Preview changes",
+          "command": "curl -fsSL https://scripts.edi.wang/disable-telemetry.sh | sudo bash -s -- --dry-run"
+        },
+        {
+          "title": "Disable and purge telemetry packages",
+          "command": "curl -fsSL https://scripts.edi.wang/disable-telemetry.sh | sudo bash -s -- --purge"
+        },
+        {
+          "title": "Also purge Ubuntu Pro client",
+          "command": "curl -fsSL https://scripts.edi.wang/disable-telemetry.sh | sudo bash -s -- --purge --purge-pro-client"
+        }
+      ]
+    },
+    {
       "name": "Enable-SQLExpress-Remote.ps1",
       "platform": "Windows",
       "shell": "PowerShell",
