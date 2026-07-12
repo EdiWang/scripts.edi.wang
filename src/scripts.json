@@ -1,0 +1,300 @@
+{
+  "schemaVersion": 1,
+  "baseUrl": "https://scripts.edi.wang",
+  "scripts": [
+    {
+      "name": "Check-AppServiceCertificates.ps1",
+      "platform": "Windows",
+      "shell": "PowerShell",
+      "path": "Check-AppServiceCertificates.ps1",
+      "description": "Checks SSL/TLS certificates configured for Azure App Service across all resource groups in the current Azure subscription, grouping results by expired, expiring soon, and valid status.",
+      "parameters": [
+        "DaysThreshold: number of days treated as expiring soon; default is 30.",
+        "SubscriptionId: optional Azure subscription ID; uses the current subscription when omitted.",
+        "Debug: prints additional diagnostic output."
+      ],
+      "requirements": [
+        "Azure CLI installed and available as az.",
+        "Authenticated Azure CLI session.",
+        "Permission to list resource groups and App Service SSL settings."
+      ],
+      "requiresAdmin": false,
+      "usage": [
+        {
+          "title": "Default",
+          "command": "irm https://scripts.edi.wang/Check-AppServiceCertificates.ps1 | iex"
+        },
+        {
+          "title": "Custom threshold",
+          "command": "iex \"& { $(irm https://scripts.edi.wang/Check-AppServiceCertificates.ps1) } -DaysThreshold 60\""
+        },
+        {
+          "title": "Subscription and debug",
+          "command": "iex \"& { $(irm https://scripts.edi.wang/Check-AppServiceCertificates.ps1) } -SubscriptionId '<subscription-id>' -Debug\""
+        }
+      ]
+    },
+    {
+      "name": "Clean-GitHub-Action-Runs.ps1",
+      "platform": "Windows",
+      "shell": "PowerShell",
+      "path": "Clean-GitHub-Action-Runs.ps1",
+      "description": "Deletes workflow runs for a selected GitHub Actions workflow in a repository, with interactive prompts when repository, token, or workflow is omitted.",
+      "parameters": [
+        "Repo: GitHub repository in owner/repo format.",
+        "Token: GitHub personal access token.",
+        "Workflow: workflow ID or workflow file name."
+      ],
+      "requirements": [
+        "GitHub token with permission to read workflows and delete workflow runs.",
+        "Repository name in owner/repo format."
+      ],
+      "requiresAdmin": false,
+      "usage": [
+        {
+          "title": "Interactive",
+          "command": "irm https://scripts.edi.wang/Clean-GitHub-Action-Runs.ps1 | iex"
+        },
+        {
+          "title": "With parameters",
+          "command": "iex \"& { $(irm https://scripts.edi.wang/Clean-GitHub-Action-Runs.ps1) } -Repo 'owner/repo' -Token 'ghp_xxx' -Workflow '123456'\""
+        }
+      ]
+    },
+    {
+      "name": "Cleanup-DotNet-Build.ps1",
+      "platform": "Windows",
+      "shell": "PowerShell",
+      "path": "Cleanup-DotNet-Build.ps1",
+      "description": "Removes common local .NET and Visual Studio build artifacts such as bin, obj, .vs, TestResults, .user, and .suo under a target directory.",
+      "parameters": [
+        "Root: root directory to clean; default is the current directory.",
+        "WhatIf: previews changes because the script supports ShouldProcess."
+      ],
+      "requirements": [],
+      "requiresAdmin": false,
+      "usage": [
+        {
+          "title": "Default",
+          "command": "irm https://scripts.edi.wang/Cleanup-DotNet-Build.ps1 | iex"
+        },
+        {
+          "title": "Preview",
+          "command": "iex \"& { $(irm https://scripts.edi.wang/Cleanup-DotNet-Build.ps1) } -Root 'D:\\Projects\\MyApp' -WhatIf\""
+        },
+        {
+          "title": "Target path",
+          "command": "iex \"& { $(irm https://scripts.edi.wang/Cleanup-DotNet-Build.ps1) } -Root 'D:\\Projects\\MyApp'\""
+        }
+      ]
+    },
+    {
+      "name": "Convert-Mov-To-MP4.ps1",
+      "platform": "Windows",
+      "shell": "PowerShell",
+      "path": "Convert-Mov-To-MP4.ps1",
+      "description": "Converts all .mov files in the current directory to .mp4 with ffmpeg, preserves timestamps, and deletes each source .mov after a successful conversion.",
+      "parameters": [],
+      "requirements": [
+        "ffmpeg available in PATH.",
+        "NVIDIA GPU and driver support for h264_nvenc."
+      ],
+      "requiresAdmin": false,
+      "usage": [
+        {
+          "title": "Current directory",
+          "command": "cd D:\\Videos\nirm https://scripts.edi.wang/Convert-Mov-To-MP4.ps1 | iex"
+        }
+      ]
+    },
+    {
+      "name": "Enable-SQLExpress-Remote.ps1",
+      "platform": "Windows",
+      "shell": "PowerShell",
+      "path": "Enable-SQLExpress-Remote.ps1",
+      "description": "Enables remote access for SQL Server 2022 Express by starting SQL Server Browser, enabling TCP/IP, setting port 1433, creating a firewall rule, and restarting services.",
+      "parameters": [],
+      "requirements": [
+        "Run as Administrator.",
+        "SQL Server 2022 Express instance named SQLEXPRESS.",
+        "Windows Firewall cmdlets."
+      ],
+      "requiresAdmin": true,
+      "usage": [
+        {
+          "title": "Run setup",
+          "command": "irm https://scripts.edi.wang/Enable-SQLExpress-Remote.ps1 | iex"
+        },
+        {
+          "title": "Client connection",
+          "command": "<server-ip>\\SQLExpress,1433"
+        }
+      ]
+    },
+    {
+      "name": "Export-WiFi-Password.ps1",
+      "platform": "Windows",
+      "shell": "PowerShell",
+      "path": "Export-WiFi-Password.ps1",
+      "description": "Exports saved Wi-Fi profile names and passwords from Windows to a CSV file by reading netsh wlan profile data.",
+      "parameters": [
+        "OutputFile: output CSV path; default is wifi_list.csv."
+      ],
+      "requirements": [
+        "Windows netsh wlan profile access."
+      ],
+      "requiresAdmin": false,
+      "usage": [
+        {
+          "title": "Default",
+          "command": "irm https://scripts.edi.wang/Export-WiFi-Password.ps1 | iex"
+        },
+        {
+          "title": "Custom output file",
+          "command": "iex \"& { $(irm https://scripts.edi.wang/Export-WiFi-Password.ps1) } -OutputFile 'D:\\Temp\\wifi_list.csv'\""
+        }
+      ]
+    },
+    {
+      "name": "Fix-WiFiDirectDNS.ps1",
+      "platform": "Windows",
+      "shell": "PowerShell",
+      "path": "Fix-WiFiDirectDNS.ps1",
+      "description": "Adjusts Microsoft Wi-Fi Direct Virtual Adapter metrics, route handling, DNS registration, DNS server settings, and clears the DNS client cache.",
+      "parameters": [],
+      "requirements": [
+        "Run as Administrator.",
+        "Windows networking cmdlets."
+      ],
+      "requiresAdmin": true,
+      "usage": [
+        {
+          "title": "Run fix",
+          "command": "irm https://scripts.edi.wang/Fix-WiFiDirectDNS.ps1 | iex"
+        }
+      ]
+    },
+    {
+      "name": "Set-RdpPort.ps1",
+      "platform": "Windows",
+      "shell": "PowerShell",
+      "path": "Set-RdpPort.ps1",
+      "description": "Changes the Windows Remote Desktop port by updating the RDP registry value and creating an inbound firewall rule for the new TCP port.",
+      "parameters": [
+        "NewPort: required TCP port from 1 to 65535."
+      ],
+      "requirements": [
+        "Run as Administrator.",
+        "Restart the computer or Remote Desktop service for the change to fully take effect."
+      ],
+      "requiresAdmin": true,
+      "usage": [
+        {
+          "title": "Set port",
+          "command": "iex \"& { $(irm https://scripts.edi.wang/Set-RdpPort.ps1) } -NewPort 3390\""
+        },
+        {
+          "title": "Client connection",
+          "command": "<server-ip>:3390"
+        }
+      ]
+    },
+    {
+      "name": "Setup-ARR.ps1",
+      "platform": "Windows",
+      "shell": "PowerShell",
+      "path": "Setup-ARR.ps1",
+      "description": "Downloads and silently installs the IIS Application Request Routing module MSI, then removes the downloaded installer from the temp directory.",
+      "parameters": [],
+      "requirements": [
+        "Run as Administrator.",
+        "Internet access to download the Microsoft MSI.",
+        "IIS should already be installed or prepared for ARR usage."
+      ],
+      "requiresAdmin": true,
+      "usage": [
+        {
+          "title": "Install ARR",
+          "command": "irm https://scripts.edi.wang/Setup-ARR.ps1 | iex"
+        }
+      ]
+    },
+    {
+      "name": "Setup-IIS-WS.ps1",
+      "platform": "Windows",
+      "shell": "PowerShell",
+      "path": "Setup-IIS-WS.ps1",
+      "description": "Installs IIS and selected Windows Server web features using Install-WindowsFeature, including management, compression, and security-related IIS features.",
+      "parameters": [],
+      "requirements": [
+        "Run as Administrator.",
+        "Windows Server with the ServerManager module."
+      ],
+      "requiresAdmin": true,
+      "usage": [
+        {
+          "title": "Install IIS features",
+          "command": "irm https://scripts.edi.wang/Setup-IIS-WS.ps1 | iex"
+        }
+      ]
+    },
+    {
+      "name": "Setup-SSH-WS-PS7.ps1",
+      "platform": "Windows",
+      "shell": "PowerShell",
+      "path": "Setup-SSH-WS-PS7.ps1",
+      "description": "Installs and enables OpenSSH Server, starts sshd, creates the inbound firewall rule for TCP 22 when missing, and configures PowerShell 7 as the default OpenSSH shell.",
+      "parameters": [],
+      "requirements": [
+        "Run as Administrator.",
+        "Windows Server or Windows with OpenSSH Server capability.",
+        "PowerShell 7 installed at C:\\Program Files\\PowerShell\\7\\pwsh.exe."
+      ],
+      "requiresAdmin": true,
+      "usage": [
+        {
+          "title": "Configure OpenSSH",
+          "command": "irm https://scripts.edi.wang/Setup-SSH-WS-PS7.ps1 | iex"
+        }
+      ]
+    },
+    {
+      "name": "Setup-URL-Rewrite.ps1",
+      "platform": "Windows",
+      "shell": "PowerShell",
+      "path": "Setup-URL-Rewrite.ps1",
+      "description": "Downloads and silently installs the IIS URL Rewrite module MSI, then removes the downloaded installer from the temp directory.",
+      "parameters": [],
+      "requirements": [
+        "Run as Administrator.",
+        "Internet access to download the Microsoft MSI.",
+        "IIS should already be installed or prepared for URL Rewrite usage."
+      ],
+      "requiresAdmin": true,
+      "usage": [
+        {
+          "title": "Install URL Rewrite",
+          "command": "irm https://scripts.edi.wang/Setup-URL-Rewrite.ps1 | iex"
+        }
+      ]
+    },
+    {
+      "name": "UWP-Pass-Proxy.ps1",
+      "platform": "Windows",
+      "shell": "PowerShell",
+      "path": "UWP-Pass-Proxy.ps1",
+      "description": "Adds loopback exemptions for Windows AppContainer/UWP packages so UWP apps can access local proxy or local network debugging endpoints.",
+      "parameters": [],
+      "requirements": [
+        "Windows with CheckNetIsolation.exe."
+      ],
+      "requiresAdmin": false,
+      "usage": [
+        {
+          "title": "Add loopback exemptions",
+          "command": "irm https://scripts.edi.wang/UWP-Pass-Proxy.ps1 | iex"
+        }
+      ]
+    }
+  ]
+}
