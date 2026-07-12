@@ -177,6 +177,36 @@
       ]
     },
     {
+      "name": "enable-bbr.sh",
+      "platform": "Linux",
+      "shell": "Bash",
+      "path": "enable-bbr.sh",
+      "description": "Enables TCP BBR congestion control on Ubuntu Server by loading the BBR and fq kernel modules, persisting module load configuration, writing sysctl defaults, and applying them immediately.",
+      "parameters": [
+        "--dry-run: prints planned actions without changing the system."
+      ],
+      "requirements": [
+        "Ubuntu Server with a kernel that supports tcp_bbr and sch_fq.",
+        "Run as root or with sudo available.",
+        "modprobe and sysctl available."
+      ],
+      "requiresAdmin": true,
+      "usage": [
+        {
+          "title": "Enable BBR",
+          "command": "curl -fsSL https://scripts.edi.wang/enable-bbr.sh | sudo bash"
+        },
+        {
+          "title": "Preview changes",
+          "command": "curl -fsSL https://scripts.edi.wang/enable-bbr.sh | sudo bash -s -- --dry-run"
+        },
+        {
+          "title": "Verify",
+          "command": "sysctl net.ipv4.tcp_congestion_control"
+        }
+      ]
+    },
+    {
       "name": "Enable-SQLExpress-Remote.ps1",
       "platform": "Windows",
       "shell": "PowerShell",
