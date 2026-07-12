@@ -1,0 +1,4 @@
+interface:
+  display_name: "Migrate Ubuntu Script"
+  short_description: "Move Ubuntu Bash scripts into this catalog"
+  default_prompt: "Use $migrate-ubuntu-script to review, optimize, and migrate an Ubuntu Bash script into this scripts catalog."
