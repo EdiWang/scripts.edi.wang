@@ -108,6 +108,38 @@
       ]
     },
     {
+      "name": "change-ssh-port.sh",
+      "platform": "Linux",
+      "shell": "Bash",
+      "path": "change-ssh-port.sh",
+      "description": "Changes the OpenSSH server port on Ubuntu Server, backs up sshd_config, validates the new configuration, and restarts the SSH service.",
+      "parameters": [
+        "--port: TCP port to set for sshd; default is 2022.",
+        "--dry-run: prints planned actions without changing the system."
+      ],
+      "requirements": [
+        "Ubuntu Server with OpenSSH Server installed.",
+        "Run as root or with sudo available.",
+        "systemd for restarting the SSH service.",
+        "Firewall and cloud security group rules updated separately for the selected port."
+      ],
+      "requiresAdmin": true,
+      "usage": [
+        {
+          "title": "Set default port",
+          "command": "curl -fsSL https://scripts.edi.wang/change-ssh-port.sh | sudo bash"
+        },
+        {
+          "title": "Set custom port",
+          "command": "curl -fsSL https://scripts.edi.wang/change-ssh-port.sh | sudo bash -s -- --port 2222"
+        },
+        {
+          "title": "Preview changes",
+          "command": "curl -fsSL https://scripts.edi.wang/change-ssh-port.sh | sudo bash -s -- --dry-run"
+        }
+      ]
+    },
+    {
       "name": "disable-telemetry.sh",
       "platform": "Linux",
       "shell": "Bash",
