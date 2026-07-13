@@ -246,6 +246,38 @@
       ]
     },
     {
+      "name": "setup-nodejs.sh",
+      "platform": "Linux",
+      "shell": "Bash",
+      "path": "setup-nodejs.sh",
+      "description": "Installs a selectable Node.js major version from the NodeSource APT repository on supported Ubuntu or Debian systems, including repository signing, package pinning, and installation verification.",
+      "parameters": [
+        "--node-major: Node.js major version to install; default is 24.",
+        "--dry-run: prints actions without changing the system."
+      ],
+      "requirements": [
+        "Ubuntu 20.04 or newer, or Debian 10 or newer.",
+        "amd64 or arm64 architecture.",
+        "Run as root or with sudo available.",
+        "apt-get and internet access to NodeSource package servers."
+      ],
+      "requiresAdmin": true,
+      "usage": [
+        {
+          "title": "Install Node.js 24",
+          "command": "curl -fsSL https://scripts.edi.wang/setup-nodejs.sh | sudo bash"
+        },
+        {
+          "title": "Install a different major version",
+          "command": "curl -fsSL https://scripts.edi.wang/setup-nodejs.sh | sudo bash -s -- --node-major 22"
+        },
+        {
+          "title": "Preview changes",
+          "command": "curl -fsSL https://scripts.edi.wang/setup-nodejs.sh | bash -s -- --dry-run"
+        }
+      ]
+    },
+    {
       "name": "Enable-SQLExpress-Remote.ps1",
       "platform": "Windows",
       "shell": "PowerShell",
