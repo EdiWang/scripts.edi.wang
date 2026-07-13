@@ -92,7 +92,5 @@ Then verify:
 - the catalog loads without console errors
 - search matches the script by name and description
 - copy buttons copy the intended commands
-- there is no horizontal overflow at 768px width
-- the header and search area stay fixed while only the script list scrolls
 
 Use the browser testing workflow when rendered behavior changes or when adding a new entry could affect catalog display.

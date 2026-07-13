@@ -207,6 +207,45 @@
       ]
     },
     {
+      "name": "setup-docker.sh",
+      "platform": "Linux",
+      "shell": "Bash",
+      "path": "setup-docker.sh",
+      "description": "Installs Docker Engine with Docker's convenience script, creates a default /opt/docker workspace, adds a target user to the docker group, and can optionally install a global update-compose helper command.",
+      "parameters": [
+        "--with-update-compose: installs /usr/local/bin/update-compose for pulling and recreating Docker Compose workloads.",
+        "--docker-dir: directory to create for Docker workloads; default is /opt/docker.",
+        "--user: user to add to the docker group; default is the sudo caller or current user.",
+        "--dry-run: prints actions without changing the system."
+      ],
+      "requirements": [
+        "Linux distribution supported by Docker's convenience script.",
+        "Run as root or with sudo available.",
+        "curl and internet access to download Docker's installer.",
+        "Signing out and back in is required before docker group membership is active.",
+        "Docker group membership grants root-equivalent access on the host."
+      ],
+      "requiresAdmin": true,
+      "usage": [
+        {
+          "title": "Install Docker",
+          "command": "curl -fsSL https://scripts.edi.wang/setup-docker.sh | sudo bash"
+        },
+        {
+          "title": "Install with update-compose",
+          "command": "curl -fsSL https://scripts.edi.wang/setup-docker.sh | sudo bash -s -- --with-update-compose"
+        },
+        {
+          "title": "Custom workspace and user",
+          "command": "curl -fsSL https://scripts.edi.wang/setup-docker.sh | sudo bash -s -- --docker-dir /opt/docker --user edi"
+        },
+        {
+          "title": "Preview changes",
+          "command": "curl -fsSL https://scripts.edi.wang/setup-docker.sh | bash -s -- --dry-run --with-update-compose"
+        }
+      ]
+    },
+    {
       "name": "Enable-SQLExpress-Remote.ps1",
       "platform": "Windows",
       "shell": "PowerShell",
