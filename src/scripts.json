@@ -140,6 +140,45 @@
       ]
     },
     {
+      "name": "config-no-sudo-password.sh",
+      "platform": "Linux",
+      "shell": "Bash",
+      "path": "config-no-sudo-password.sh",
+      "description": "Configures passwordless sudo by writing a dedicated sudoers.d rule for a user or group, with optional command restrictions and visudo validation before installation.",
+      "parameters": [
+        "--user: user to configure; default is the sudo caller or current user.",
+        "--group: group to configure instead of a single user.",
+        "--commands: comma-separated absolute command paths to allow without a password; default is ALL.",
+        "--file-name: file name under /etc/sudoers.d; default is the user name or <group>-nopasswd.",
+        "--dry-run: prints planned actions without changing the system."
+      ],
+      "requirements": [
+        "Linux system with sudo installed.",
+        "Run as root or with sudo available.",
+        "visudo available for sudoers syntax validation.",
+        "Target user or group must already exist."
+      ],
+      "requiresAdmin": true,
+      "usage": [
+        {
+          "title": "Current user",
+          "command": "curl -fsSL https://scripts.edi.wang/config-no-sudo-password.sh | sudo bash"
+        },
+        {
+          "title": "Specific user",
+          "command": "curl -fsSL https://scripts.edi.wang/config-no-sudo-password.sh | sudo bash -s -- --user edi"
+        },
+        {
+          "title": "Limit to selected commands",
+          "command": "curl -fsSL https://scripts.edi.wang/config-no-sudo-password.sh | sudo bash -s -- --user edi --commands /usr/bin/apt,/usr/bin/apt-get,/usr/bin/systemctl"
+        },
+        {
+          "title": "Preview changes",
+          "command": "curl -fsSL https://scripts.edi.wang/config-no-sudo-password.sh | bash -s -- --dry-run"
+        }
+      ]
+    },
+    {
       "name": "disable-telemetry.sh",
       "platform": "Linux",
       "shell": "Bash",
