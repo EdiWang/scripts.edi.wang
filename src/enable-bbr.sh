@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# Keep this script with LF line endings for Linux hosts.
 set -Eeuo pipefail
 
 SCRIPT_NAME="$(basename "$0")"
