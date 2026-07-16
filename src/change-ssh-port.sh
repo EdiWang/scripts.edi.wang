@@ -114,6 +114,34 @@ find_sshd() {
     die "sshd was not found; install openssh-server first"
 }
 
+ensure_runtime_directory() {
+    if (( DRY_RUN )); then
+        log "would ensure /run/sshd exists"
+        return
+    fi
+
+    as_root install -d -m 0755 /run/sshd
+}
+
+prepare_systemd_listener() {
+    if (( DRY_RUN )); then
+        if [[ "$PORT" != "22" ]]; then
+            log "would disable ssh.socket and enable ssh.service when present so Port $PORT is honored"
+        fi
+        return
+    fi
+
+    if [[ "$PORT" == "22" ]] || ! command_exists systemctl; then
+        return
+    fi
+
+    if systemctl list-unit-files ssh.socket --no-legend 2>/dev/null | grep -q '^ssh.socket'; then
+        log "disabling ssh.socket so sshd_config Port $PORT is honored"
+        as_root systemctl disable --now ssh.socket
+        as_root systemctl enable ssh.service
+    fi
+}
+
 update_config() {
     local tmp
     local new_tmp
@@ -232,11 +260,14 @@ main() {
     check_target_system
 
     update_config
+    ensure_runtime_directory
 
     if ! validate_config; then
         restore_backup
         die "SSH configuration validation failed"
     fi
+
+    prepare_systemd_listener
 
     if ! restart_ssh; then
         restore_backup

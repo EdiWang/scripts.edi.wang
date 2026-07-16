@@ -112,7 +112,7 @@
       "platform": "Linux",
       "shell": "Bash",
       "path": "change-ssh-port.sh",
-      "description": "Changes the OpenSSH server port on Ubuntu Server, backs up sshd_config, validates the new configuration, and restarts the SSH service.",
+      "description": "Changes the OpenSSH server port on Ubuntu Server, backs up sshd_config, validates the new configuration, handles ssh.socket when a non-default port is used, and restarts the SSH service.",
       "parameters": [
         "--port: TCP port to set for sshd; default is 2022.",
         "--dry-run: prints planned actions without changing the system."
@@ -120,7 +120,7 @@
       "requirements": [
         "Ubuntu Server with OpenSSH Server installed.",
         "Run as root or with sudo available.",
-        "systemd for restarting the SSH service.",
+        "systemd for restarting the SSH service and handling ssh.socket on socket-activated Ubuntu images.",
         "Firewall and cloud security group rules updated separately for the selected port."
       ],
       "requiresAdmin": true,
