@@ -317,6 +317,46 @@
       ]
     },
     {
+      "name": "temp.sh",
+      "platform": "Linux",
+      "shell": "Bash",
+      "path": "temp.sh",
+      "description": "Displays CPU, board, and NVMe SSD temperatures in a compact status table, and can install itself as the global temp command.",
+      "parameters": [
+        "--install: installs the script as /usr/local/bin/temp.",
+        "--install-path: custom install path for the temp command; default is /usr/local/bin/temp.",
+        "--nvme: NVMe device to check; default is /dev/nvme0n1.",
+        "--cpu-warn and --cpu-crit: CPU/board warning and critical thresholds in Celsius; defaults are 75 and 85.",
+        "--ssd-warn and --ssd-crit: NVMe SSD warning and critical thresholds in Celsius; defaults are 60 and 70.",
+        "--no-color: disables ANSI color output."
+      ],
+      "requirements": [
+        "Linux system with Bash.",
+        "lm-sensors installed and configured for CPU and board sensor output.",
+        "smartmontools installed for NVMe SSD temperature output.",
+        "sudo access may be required for installing /usr/local/bin/temp and for reading NVMe SMART data."
+      ],
+      "requiresAdmin": false,
+      "usage": [
+        {
+          "title": "Install temp command",
+          "command": "curl -fsSL https://scripts.edi.wang/temp.sh | sudo bash -s -- --install"
+        },
+        {
+          "title": "Run installed command",
+          "command": "temp"
+        },
+        {
+          "title": "Custom NVMe device",
+          "command": "temp --nvme /dev/nvme1n1"
+        },
+        {
+          "title": "One-time run",
+          "command": "curl -fsSL https://scripts.edi.wang/temp.sh | bash"
+        }
+      ]
+    },
+    {
       "name": "Enable-SQLExpress-Remote.ps1",
       "platform": "Windows",
       "shell": "PowerShell",
