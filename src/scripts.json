@@ -246,6 +246,45 @@
       ]
     },
     {
+      "name": "setup-azure-data-disk.sh",
+      "platform": "Linux",
+      "shell": "Bash",
+      "path": "setup-azure-data-disk.sh",
+      "description": "Initializes a newly attached empty Azure Linux data disk by auto-detecting one empty SCSI or NVMe data disk, creating a GPT partition and ext4 filesystem, mounting it, and writing a UUID-based /etc/fstab entry.",
+      "parameters": [
+        "--disk: target data disk path; optional. When omitted, the script auto-detects exactly one empty Azure data disk.",
+        "--mount-point: mount directory; default is /data.",
+        "--label: ext4 filesystem label; default is based on the mount point.",
+        "-y or --yes: skips the interactive confirmation prompt.",
+        "--dry-run: prints planned actions without changing the system."
+      ],
+      "requirements": [
+        "Azure Linux VM with a newly attached empty managed data disk, or an explicit empty disk passed with --disk.",
+        "Run as root or with sudo for actual changes.",
+        "parted, e2fsprogs, and util-linux tools.",
+        "Target disk must have no partitions, signatures, or mounted filesystems."
+      ],
+      "requiresAdmin": true,
+      "usage": [
+        {
+          "title": "Auto-detect new data disk",
+          "command": "curl -fsSL https://scripts.edi.wang/setup-azure-data-disk.sh | sudo bash"
+        },
+        {
+          "title": "Custom mount point",
+          "command": "curl -fsSL https://scripts.edi.wang/setup-azure-data-disk.sh | sudo bash -s -- --mount-point /data"
+        },
+        {
+          "title": "Explicit Azure LUN",
+          "command": "curl -fsSL https://scripts.edi.wang/setup-azure-data-disk.sh | sudo bash -s -- --disk /dev/disk/azure/scsi1/lun0 --mount-point /data"
+        },
+        {
+          "title": "Preview changes",
+          "command": "curl -fsSL https://scripts.edi.wang/setup-azure-data-disk.sh | bash -s -- --dry-run"
+        }
+      ]
+    },
+    {
       "name": "setup-docker.sh",
       "platform": "Linux",
       "shell": "Bash",
