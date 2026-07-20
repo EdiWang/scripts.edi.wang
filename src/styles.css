@@ -12,6 +12,8 @@
     --accent: #0f6cbd;
     --accent-strong: #115ea3;
     --accent-tint: #ebf3fc;
+    --navbar-bg: var(--accent);
+    --navbar-height: 48px;
     --code-bg: #1f1f1f;
     --code-text: #f5f5f5;
     --danger: #b10e1c;
@@ -49,12 +51,11 @@ fluent-text-input {
 }
 
 .site-header {
-    flex: 0 0 auto;
-    background: var(--surface);
-    border-bottom: 1px solid var(--border);
+    flex: 0 0 var(--navbar-height);
+    background: var(--navbar-bg);
+    color: #ffffff;
 }
 
-.header-inner,
 .page {
     width: var(--content-width);
     margin: 0 auto;
@@ -63,60 +64,66 @@ fluent-text-input {
 .header-inner {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
-    align-items: end;
-    gap: 32px;
-    padding: 28px 0 24px;
+    align-items: center;
+    gap: 24px;
+    width: 100%;
+    height: var(--navbar-height);
+    padding: 0 24px;
 }
 
 .title-block {
     min-width: 0;
 }
 
-.site-label {
-    margin: 0 0 6px;
-    color: var(--accent);
-    font-family: "Cascadia Mono", "Consolas", monospace;
-    font-size: 0.78rem;
-    font-weight: 700;
+.navbar-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    color: #ffffff;
+    font-size: 0.9375rem;
+    font-weight: 600;
     letter-spacing: 0;
-    text-transform: uppercase;
+    text-decoration: none;
 }
 
-h1 {
-    margin: 0;
-    font-size: 2.1rem;
-    line-height: 1.12;
-    font-weight: 650;
-    letter-spacing: 0;
+.navbar-brand:hover {
+    opacity: 0.9;
 }
 
-.site-description {
-    max-width: 680px;
-    margin: 10px 0 0;
-    color: var(--text-muted);
-    font-size: 0.98rem;
+.navbar-brand-logo {
+    width: 18px;
+    height: 18px;
+    flex: 0 0 auto;
+}
+
+.navbar-brand span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
 }
 
 .summary {
-    min-width: 128px;
-    padding: 10px 14px;
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
+    display: inline-flex;
+    align-items: baseline;
+    gap: 6px;
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 0.8125rem;
+    white-space: nowrap;
     text-align: right;
-    background: var(--surface-subtle);
 }
 
 #visible-count {
-    display: block;
-    color: var(--accent-strong);
-    font-size: 1.85rem;
+    display: inline;
+    color: #ffffff;
+    font-size: 1rem;
     line-height: 1;
     font-weight: 650;
 }
 
 .summary-muted {
-    color: var(--text-muted);
-    font-size: 0.82rem;
+    color: rgba(255, 255, 255, 0.82);
+    font-size: 0.8125rem;
 }
 
 .page {
@@ -368,12 +375,8 @@ h1 {
     }
 
     .header-inner {
-        gap: 20px;
-        padding-top: 24px;
-    }
-
-    h1 {
-        font-size: 1.85rem;
+        gap: 16px;
+        padding: 0 16px;
     }
 
     .toolbar {

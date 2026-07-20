@@ -5,6 +5,7 @@ const statusElement = document.querySelector("#status");
 const searchInput = document.querySelector("#search-input");
 const platformFiltersElement = document.querySelector("#platform-filters");
 const visibleCountElement = document.querySelector("#visible-count");
+const visibleCountLabelElement = document.querySelector(".summary-muted");
 const cardTemplate = document.querySelector("#script-card-template");
 const usageTemplate = document.querySelector("#usage-template");
 
@@ -139,6 +140,7 @@ function renderPlatformFilters() {
 function renderScripts(items) {
     listElement.replaceChildren();
     visibleCountElement.textContent = String(items.length);
+    visibleCountLabelElement.textContent = items.length === 1 ? "script" : "scripts";
 
     if (items.length === 0) {
         setStatus("No scripts match your search.");
