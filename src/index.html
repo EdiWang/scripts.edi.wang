@@ -29,6 +29,17 @@
                     <span>Edi Wang Scripts Center</span>
                 </a>
             </div>
+            <div class="navbar-center" role="search">
+                <fluent-text-input
+                    id="search-input"
+                    class="search-input navbar-search"
+                    tabindex="0"
+                    type="text"
+                    autocomplete="off"
+                    aria-label="Search scripts"
+                    placeholder="Search by name or description"
+                ></fluent-text-input>
+            </div>
             <div class="summary" aria-live="polite">
                 <span id="visible-count">0</span>
                 <span class="summary-muted">scripts</span>
@@ -38,16 +49,6 @@
 
     <main class="page">
         <section class="toolbar" aria-label="Script filters">
-            <div class="search-panel">
-                <fluent-text-input
-                    id="search-input"
-                    class="search-input"
-                    tabindex="0"
-                    type="text"
-                    autocomplete="off"
-                    placeholder="Search by name or description"
-                >Search scripts</fluent-text-input>
-            </div>
             <div class="platform-filter-row">
                 <span class="filter-label">Platform</span>
                 <div id="platform-filters" class="platform-filters" aria-label="Filter by platform"></div>

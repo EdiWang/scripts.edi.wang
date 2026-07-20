@@ -248,6 +248,7 @@ function bindSearchInput() {
             return;
         }
 
+        control.setAttribute("aria-label", searchInput.getAttribute("aria-label") ?? "Search scripts");
         control.dataset.searchBound = "true";
         const handleControlSearch = () => {
             searchInput.dataset.searchValue = control.value;
