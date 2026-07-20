@@ -35,10 +35,10 @@
       ]
     },
     {
-      "name": "Clean-GitHub-Action-Runs.ps1",
+      "name": "clean-github-action-runs.ps1",
       "platform": "Windows",
       "shell": "PowerShell",
-      "path": "Clean-GitHub-Action-Runs.ps1",
+      "path": "clean-github-action-runs.ps1",
       "description": "Deletes workflow runs for a selected GitHub Actions workflow in a repository, with interactive prompts when repository, token, or workflow is omitted.",
       "parameters": [
         "Repo: GitHub repository in owner/repo format.",
@@ -53,19 +53,19 @@
       "usage": [
         {
           "title": "Interactive",
-          "command": "irm https://scripts.edi.wang/Clean-GitHub-Action-Runs.ps1 | iex"
+          "command": "irm https://scripts.edi.wang/clean-github-action-runs.ps1 | iex"
         },
         {
           "title": "With parameters",
-          "command": "iex \"& { $(irm https://scripts.edi.wang/Clean-GitHub-Action-Runs.ps1) } -Repo 'owner/repo' -Token 'ghp_xxx' -Workflow '123456'\""
+          "command": "iex \"& { $(irm https://scripts.edi.wang/clean-github-action-runs.ps1) } -Repo 'owner/repo' -Token 'ghp_xxx' -Workflow '123456'\""
         }
       ]
     },
     {
-      "name": "Cleanup-DotNet-Build.ps1",
+      "name": "cleanup-dotnet-build.ps1",
       "platform": "Windows",
       "shell": "PowerShell",
-      "path": "Cleanup-DotNet-Build.ps1",
+      "path": "cleanup-dotnet-build.ps1",
       "description": "Removes common local .NET and Visual Studio build artifacts such as bin, obj, .vs, TestResults, .user, and .suo under a target directory.",
       "parameters": [
         "Root: root directory to clean; default is the current directory.",
@@ -76,15 +76,15 @@
       "usage": [
         {
           "title": "Default",
-          "command": "irm https://scripts.edi.wang/Cleanup-DotNet-Build.ps1 | iex"
+          "command": "irm https://scripts.edi.wang/cleanup-dotnet-build.ps1 | iex"
         },
         {
           "title": "Preview",
-          "command": "iex \"& { $(irm https://scripts.edi.wang/Cleanup-DotNet-Build.ps1) } -Root 'D:\\Projects\\MyApp' -WhatIf\""
+          "command": "iex \"& { $(irm https://scripts.edi.wang/cleanup-dotnet-build.ps1) } -Root 'D:\\Projects\\MyApp' -WhatIf\""
         },
         {
           "title": "Target path",
-          "command": "iex \"& { $(irm https://scripts.edi.wang/Cleanup-DotNet-Build.ps1) } -Root 'D:\\Projects\\MyApp'\""
+          "command": "iex \"& { $(irm https://scripts.edi.wang/cleanup-dotnet-build.ps1) } -Root 'D:\\Projects\\MyApp'\""
         }
       ]
     },
@@ -104,6 +104,49 @@
         {
           "title": "Current directory",
           "command": "cd D:\\Videos\nirm https://scripts.edi.wang/Convert-Mov-To-MP4.ps1 | iex"
+        }
+      ]
+    },
+    {
+      "name": "audit-ssh-login.sh",
+      "platform": "Linux",
+      "shell": "Bash",
+      "path": "audit-ssh-login.sh",
+      "description": "Audits recent OpenSSH login activity by summarizing successful logins, failed attempts, invalid usernames, and top source addresses from journalctl or auth log files.",
+      "parameters": [
+        "--since: time range for journalctl; default is \"24 hours ago\".",
+        "--lines: number of lines to read from auth log files when journalctl is unavailable; default is 10000.",
+        "--top: number of rows to show per summary table; default is 10.",
+        "--source: log source to use: auto, journal, or file; default is auto.",
+        "--log-file: specific SSH auth log file to read instead of journalctl or default auth log paths."
+      ],
+      "requirements": [
+        "Linux host running OpenSSH Server.",
+        "journalctl for systemd journal auditing, or readable /var/log/auth.log or /var/log/secure files.",
+        "Run with sudo when regular user permissions cannot read complete authentication logs.",
+        "Standard shell tools: awk, sort, head, tail, and date."
+      ],
+      "requiresAdmin": false,
+      "usage": [
+        {
+          "title": "Audit last 24 hours",
+          "command": "curl -fsSL https://scripts.edi.wang/audit-ssh-login.sh | bash"
+        },
+        {
+          "title": "Audit last 7 days",
+          "command": "curl -fsSL https://scripts.edi.wang/audit-ssh-login.sh | bash -s -- --since \"7 days ago\" --top 20"
+        },
+        {
+          "title": "Read auth log files with sudo",
+          "command": "curl -fsSL https://scripts.edi.wang/audit-ssh-login.sh | sudo bash -s -- --source file --lines 50000"
+        },
+        {
+          "title": "Audit exported log file",
+          "command": "curl -fsSL https://scripts.edi.wang/audit-ssh-login.sh | bash -s -- --log-file /tmp/auth.log --top 20"
+        },
+        {
+          "title": "Use journalctl only",
+          "command": "curl -fsSL https://scripts.edi.wang/audit-ssh-login.sh | bash -s -- --source journal --since today"
         }
       ]
     },
@@ -352,6 +395,48 @@
         {
           "title": "Preview changes",
           "command": "curl -fsSL https://scripts.edi.wang/setup-nodejs.sh | bash -s -- --dry-run"
+        }
+      ]
+    },
+    {
+      "name": "setup-timezone-ntp.sh",
+      "platform": "Linux",
+      "shell": "Bash",
+      "path": "setup-timezone-ntp.sh",
+      "description": "Configures the system timezone and NTP synchronization on systemd-based Linux hosts using systemd-timesyncd by default, with optional chrony support and custom NTP servers.",
+      "parameters": [
+        "--timezone: IANA timezone name to set; default is Asia/Shanghai.",
+        "--ntp: NTP backend to use: timesyncd, chrony, or none; default is timesyncd.",
+        "--servers: comma-separated NTP servers to configure for the selected backend.",
+        "--dry-run: prints planned actions without changing the system."
+      ],
+      "requirements": [
+        "Systemd-based Linux host with timedatectl and systemctl.",
+        "Run as root or with sudo available.",
+        "apt-get and internet access when the selected NTP backend package must be installed.",
+        "Valid timezone data under /usr/share/zoneinfo."
+      ],
+      "requiresAdmin": true,
+      "usage": [
+        {
+          "title": "Set default timezone and NTP",
+          "command": "curl -fsSL https://scripts.edi.wang/setup-timezone-ntp.sh | sudo bash"
+        },
+        {
+          "title": "Set specific timezone",
+          "command": "curl -fsSL https://scripts.edi.wang/setup-timezone-ntp.sh | sudo bash -s -- --timezone Asia/Taipei"
+        },
+        {
+          "title": "Use custom NTP servers",
+          "command": "curl -fsSL https://scripts.edi.wang/setup-timezone-ntp.sh | sudo bash -s -- --timezone UTC --servers time.cloudflare.com,time.google.com"
+        },
+        {
+          "title": "Use chrony",
+          "command": "curl -fsSL https://scripts.edi.wang/setup-timezone-ntp.sh | sudo bash -s -- --ntp chrony --servers ntp.ubuntu.com"
+        },
+        {
+          "title": "Preview changes",
+          "command": "curl -fsSL https://scripts.edi.wang/setup-timezone-ntp.sh | bash -s -- --timezone UTC --dry-run"
         }
       ]
     },
