@@ -3,11 +3,13 @@ const DATA_URL = "scripts.json";
 const listElement = document.querySelector("#script-list");
 const statusElement = document.querySelector("#status");
 const searchInput = document.querySelector("#search-input");
+const platformFiltersElement = document.querySelector("#platform-filters");
 const visibleCountElement = document.querySelector("#visible-count");
 const cardTemplate = document.querySelector("#script-card-template");
 const usageTemplate = document.querySelector("#usage-template");
 
 let scripts = [];
+let activePlatform = "All";
 
 function setStatus(message, type = "info") {
     statusElement.textContent = message;
@@ -59,6 +61,7 @@ function createDetailRow(label, value) {
 
 async function copyText(text, button) {
     const originalLabel = button.textContent;
+    const originalAppearance = button.getAttribute("appearance") ?? "subtle";
 
     try {
         if (navigator.clipboard && window.isSecureContext) {
@@ -77,9 +80,11 @@ async function copyText(text, button) {
 
         button.textContent = "Copied";
         button.classList.add("is-copied");
+        button.setAttribute("appearance", "primary");
         window.setTimeout(() => {
             button.textContent = originalLabel;
             button.classList.remove("is-copied");
+            button.setAttribute("appearance", originalAppearance);
         }, 1400);
     } catch {
         button.textContent = "Failed";
@@ -101,6 +106,34 @@ function renderUsage(usage) {
     button.addEventListener("click", () => copyText(usage.command, button));
 
     return usageItem;
+}
+
+function renderPlatformFilters() {
+    const platformCounts = scripts.reduce((counts, script) => {
+        counts.set(script.platform, (counts.get(script.platform) ?? 0) + 1);
+        return counts;
+    }, new Map());
+
+    const platforms = ["All", ...Array.from(platformCounts.keys()).sort((a, b) => a.localeCompare(b))];
+    platformFiltersElement.replaceChildren();
+
+    platforms.forEach((platform) => {
+        const button = document.createElement("fluent-button");
+        const count = platform === "All" ? scripts.length : platformCounts.get(platform);
+
+        button.className = "platform-filter";
+        button.setAttribute("type", "button");
+        button.textContent = `${platform} (${count})`;
+        button.setAttribute("appearance", platform === activePlatform ? "primary" : "outline");
+        button.classList.toggle("is-active", platform === activePlatform);
+        button.addEventListener("click", () => {
+            activePlatform = platform;
+            renderPlatformFilters();
+            filterScripts();
+        });
+
+        platformFiltersElement.appendChild(button);
+    });
 }
 
 function renderScripts(items) {
@@ -131,7 +164,9 @@ function renderScripts(items) {
         meta.append(createChip(script.platform), createChip(script.shell));
 
         if (script.requiresAdmin) {
-            meta.append(createChip("Administrator"));
+            const adminChip = createChip("Administrator");
+            adminChip.classList.add("is-admin");
+            meta.append(adminChip);
         }
 
         if (script.parameters?.length) {
@@ -152,18 +187,19 @@ function renderScripts(items) {
     listElement.appendChild(fragment);
 }
 
-function filterScripts() {
-    const query = searchInput.value.trim().toLocaleLowerCase();
+function getSearchQuery() {
+    const control = searchInput.shadowRoot?.querySelector("input");
+    return (searchInput.dataset.searchValue ?? searchInput.value ?? control?.value ?? "").trim().toLocaleLowerCase();
+}
 
-    if (!query) {
-        renderScripts(scripts);
-        return;
-    }
+function filterScripts() {
+    const query = getSearchQuery();
 
     renderScripts(
         scripts.filter((script) => {
+            const matchesPlatform = activePlatform === "All" || script.platform === activePlatform;
             const searchableText = `${script.name} ${script.description}`.toLocaleLowerCase();
-            return searchableText.includes(query);
+            return matchesPlatform && searchableText.includes(query);
         })
     );
 }
@@ -180,6 +216,7 @@ async function loadScripts() {
         const data = await response.json();
         scripts = data.scripts ?? [];
         scripts.sort((a, b) => a.name.localeCompare(b.name));
+        renderPlatformFilters();
         renderScripts(scripts);
     } catch (error) {
         visibleCountElement.textContent = "0";
@@ -187,5 +224,47 @@ async function loadScripts() {
     }
 }
 
-searchInput.addEventListener("input", filterScripts);
+function bindSearchInput() {
+    const handleHostSearch = (event) => {
+        const source = event.composedPath?.()[0];
+
+        if (source === searchInput && typeof searchInput.value === "string") {
+            searchInput.dataset.searchValue = searchInput.value;
+        }
+
+        filterScripts();
+    };
+
+    searchInput.addEventListener("input", handleHostSearch);
+    searchInput.addEventListener("change", handleHostSearch);
+    searchInput.addEventListener("keyup", handleHostSearch);
+
+    const bindFluentControl = () => {
+        const control = searchInput.shadowRoot?.querySelector("input");
+
+        if (!control || control.dataset.searchBound === "true") {
+            return;
+        }
+
+        control.dataset.searchBound = "true";
+        const handleControlSearch = () => {
+            searchInput.dataset.searchValue = control.value;
+            filterScripts();
+        };
+
+        control.addEventListener("input", handleControlSearch);
+        control.addEventListener("change", handleControlSearch);
+        control.addEventListener("keyup", handleControlSearch);
+    };
+
+    bindFluentControl();
+    if (window.customElements?.whenDefined) {
+        window.customElements.whenDefined("fluent-text-input").then(() => {
+            window.requestAnimationFrame(bindFluentControl);
+        });
+    }
+    window.setTimeout(bindFluentControl, 0);
+}
+
+bindSearchInput();
 loadScripts();

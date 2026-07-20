@@ -13,13 +13,20 @@
     <link rel="manifest" href="/site.webmanifest" />
     <link rel="icon" href="data:,">
     <link rel="stylesheet" href="styles.css">
+    <script type="module">
+        import { setTheme } from "https://unpkg.com/@fluentui/web-components@3.0.0/dist/web-components-all.min.js";
+        import { webLightTheme } from "https://unpkg.com/@fluentui/tokens@1.0.0-alpha.23/lib/index.js";
+
+        setTheme(webLightTheme);
+    </script>
 </head>
 <body>
     <header class="site-header">
         <div class="header-inner">
-            <div>
+            <div class="title-block">
                 <p class="site-label">scripts.edi.wang</p>
                 <h1>Edi Wang Scripts Center</h1>
+                <p class="site-description">A searchable catalog of hosted PowerShell and Bash utility scripts.</p>
             </div>
             <div class="summary" aria-live="polite">
                 <span id="visible-count">0</span>
@@ -30,14 +37,20 @@
 
     <main class="page">
         <section class="toolbar" aria-label="Script filters">
-            <label class="search-label" for="search-input">Search scripts</label>
-            <input
-                id="search-input"
-                class="search-input"
-                type="search"
-                autocomplete="off"
-                placeholder="Search by name or description"
-            >
+            <div class="search-panel">
+                <fluent-text-input
+                    id="search-input"
+                    class="search-input"
+                    tabindex="0"
+                    type="text"
+                    autocomplete="off"
+                    placeholder="Search by name or description"
+                >Search scripts</fluent-text-input>
+            </div>
+            <div class="platform-filter-row">
+                <span class="filter-label">Platform</span>
+                <div id="platform-filters" class="platform-filters" aria-label="Filter by platform"></div>
+            </div>
         </section>
 
         <section id="status" class="status" role="status">Loading scripts...</section>
@@ -45,7 +58,7 @@
     </main>
 
     <template id="script-card-template">
-        <article class="script-card">
+        <article class="script-card" tabindex="0">
             <div class="script-card-main">
                 <div class="script-heading">
                     <h2 class="script-name"></h2>
@@ -62,7 +75,7 @@
         <div class="usage-item">
             <div class="usage-title-row">
                 <span class="usage-title"></span>
-                <button class="copy-button" type="button">Copy</button>
+                <fluent-button class="copy-button" type="button" appearance="subtle">Copy</fluent-button>
             </div>
             <pre class="command-block"><code></code></pre>
         </div>
