@@ -1,0 +1,4 @@
+interface:
+  display_name: "Validate Linux Scripts"
+  short_description: "Real-test Linux scripts before publishing"
+  default_prompt: "Use $validate-linux-scripts to design and run realistic validation for a new Linux script."
