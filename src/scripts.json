@@ -613,17 +613,35 @@
       "platform": "Windows",
       "shell": "PowerShell",
       "path": "Fix-WiFiDirectDNS.ps1",
-      "description": "Adjusts Microsoft Wi-Fi Direct Virtual Adapter metrics, route handling, DNS registration, DNS server settings, and clears the DNS client cache.",
-      "parameters": [],
+      "description": "Prioritizes a detected or selected wired Internet adapter over Wi-Fi, lowers Microsoft Wi-Fi Direct Virtual Adapter routing priority, clears Wi-Fi Direct DNS servers, and clears the DNS client cache.",
+      "parameters": [
+        "WiredInterfaceAlias: optional exact interface alias for the wired Internet adapter. When omitted, the script auto-detects it or prompts the user to choose.",
+        "WiredMetric: interface metric assigned to the wired adapter; default is 5.",
+        "WirelessMetric: interface metric assigned to regular Wi-Fi adapters after a wired adapter is selected; default is 50.",
+        "WiFiDirectMetric: interface metric assigned to Microsoft Wi-Fi Direct virtual adapters; default is 9000.",
+        "SkipWiredPriority: skips wired adapter detection and metric changes.",
+        "SkipWirelessPriority: skips regular Wi-Fi adapter metric changes.",
+        "SkipWiFiDirectFix: skips Wi-Fi Direct route and DNS changes.",
+        "WhatIf: previews planned changes without modifying network configuration."
+      ],
       "requirements": [
         "Run as Administrator.",
-        "Windows networking cmdlets."
+        "Windows networking cmdlets.",
+        "Interactive PowerShell session when the wired adapter cannot be uniquely auto-detected."
       ],
       "requiresAdmin": true,
       "usage": [
         {
           "title": "Run fix",
           "command": "irm https://scripts.edi.wang/Fix-WiFiDirectDNS.ps1 | iex"
+        },
+        {
+          "title": "Explicit wired adapter",
+          "command": "iex \"& { $(irm https://scripts.edi.wang/Fix-WiFiDirectDNS.ps1) } -WiredInterfaceAlias 'Ethernet'\""
+        },
+        {
+          "title": "Preview changes",
+          "command": "iex \"& { $(irm https://scripts.edi.wang/Fix-WiFiDirectDNS.ps1) } -WhatIf\""
         }
       ]
     },
