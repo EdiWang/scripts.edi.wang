@@ -570,6 +570,45 @@
       ]
     },
     {
+      "name": "New-GitSshKey.ps1",
+      "platform": "Windows",
+      "shell": "PowerShell",
+      "path": "New-GitSshKey.ps1",
+      "description": "Generates an Ed25519 SSH key for GitLab or another Git SSH host on a Windows development machine, copies the public key to the clipboard, and prints the GitLab SSH Keys URL and test command.",
+      "parameters": [
+        "Email: email address stored as the SSH key comment; defaults to git config --global user.email, then prompts when missing.",
+        "KeyName: key file name under %USERPROFILE%\\.ssh; default is id_ed25519_gitlab.",
+        "GitHost: Git SSH host used in the printed GitLab settings URL and test command; default is gitlab.com.",
+        "UsePassphrase: prompts for a passphrase instead of creating an unencrypted key.",
+        "NoClipboard: skips copying the public key to the clipboard.",
+        "Force: replaces existing key files for the selected KeyName."
+      ],
+      "requirements": [
+        "Windows development machine with Git for Windows installed.",
+        "ssh-keygen from Git for Windows or OpenSSH available in PATH, or in the default Git installation path.",
+        "PowerShell clipboard support when automatic copy is desired."
+      ],
+      "requiresAdmin": false,
+      "usage": [
+        {
+          "title": "Default GitLab key",
+          "command": "irm https://scripts.edi.wang/New-GitSshKey.ps1 | iex"
+        },
+        {
+          "title": "Company GitLab host",
+          "command": "iex \"& { $(irm https://scripts.edi.wang/New-GitSshKey.ps1) } -Email 'zhangsan@example.com' -GitHost 'gitlab.company.com'\""
+        },
+        {
+          "title": "Create with passphrase",
+          "command": "iex \"& { $(irm https://scripts.edi.wang/New-GitSshKey.ps1) } -Email 'zhangsan@example.com' -UsePassphrase\""
+        },
+        {
+          "title": "Custom key name",
+          "command": "iex \"& { $(irm https://scripts.edi.wang/New-GitSshKey.ps1) } -Email 'zhangsan@example.com' -KeyName 'id_ed25519_work_gitlab'\""
+        }
+      ]
+    },
+    {
       "name": "Fix-WiFiDirectDNS.ps1",
       "platform": "Windows",
       "shell": "PowerShell",
