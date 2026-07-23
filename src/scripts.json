@@ -328,6 +328,47 @@
       ]
     },
     {
+      "name": "setup-caddy-reverse-proxy.sh",
+      "platform": "Linux",
+      "shell": "Bash",
+      "path": "setup-caddy-reverse-proxy.sh",
+      "description": "Installs or upgrades Caddy from the official stable APT repository, verifies the installed package matches the latest APT candidate, and configures a managed reverse proxy site block in /etc/caddy/Caddyfile.",
+      "parameters": [
+        "--domain: public Caddy site address to configure, such as example.com.",
+        "--upstream: backend target to proxy to, such as http://127.0.0.1:5000.",
+        "--email: optional ACME account email address for this site.",
+        "--open-firewall: opens 80/tcp and 443/tcp when ufw or firewalld is active.",
+        "--force: replaces an existing managed block for the same domain.",
+        "--dry-run: prints planned actions without changing the system."
+      ],
+      "requirements": [
+        "Ubuntu, Debian, or Raspbian system with apt-get.",
+        "Run as root or with sudo available.",
+        "systemd for enabling and reloading the packaged caddy.service.",
+        "curl, gpg, and internet access to configure the official Caddy stable APT repository.",
+        "DNS for the domain must point to the server, and cloud firewall/security group rules must allow 80/tcp and 443/tcp for public HTTPS."
+      ],
+      "requiresAdmin": true,
+      "usage": [
+        {
+          "title": "Preview reverse proxy setup",
+          "command": "curl -fsSL https://scripts.edi.wang/setup-caddy-reverse-proxy.sh | sudo bash -s -- --domain example.com --upstream http://127.0.0.1:5000 --dry-run"
+        },
+        {
+          "title": "Configure reverse proxy",
+          "command": "curl -fsSL https://scripts.edi.wang/setup-caddy-reverse-proxy.sh | sudo bash -s -- --domain example.com --upstream http://127.0.0.1:5000"
+        },
+        {
+          "title": "Configure with firewall rules",
+          "command": "curl -fsSL https://scripts.edi.wang/setup-caddy-reverse-proxy.sh | sudo bash -s -- --domain example.com --upstream http://127.0.0.1:5000 --open-firewall"
+        },
+        {
+          "title": "Replace existing managed block",
+          "command": "curl -fsSL https://scripts.edi.wang/setup-caddy-reverse-proxy.sh | sudo bash -s -- --domain example.com --upstream http://127.0.0.1:5000 --force"
+        }
+      ]
+    },
+    {
       "name": "setup-docker.sh",
       "platform": "Linux",
       "shell": "Bash",
