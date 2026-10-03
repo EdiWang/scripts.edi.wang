@@ -289,6 +289,41 @@
       ]
     },
     {
+      "name": "expand-root.sh",
+      "platform": "Linux",
+      "shell": "Bash",
+      "path": "expand-root.sh",
+      "description": "Expands the Ubuntu root filesystem to use available disk space, growing its partition and, for single-PV LVM, allocating all free volume-group extents to the root logical volume. Supports ext4, XFS, and single-device btrfs; rejects encryption, RAID, and multi-PV LVM layouts.",
+      "parameters": [
+        "-y or --yes: skips the interactive confirmation prompt.",
+        "--dry-run: prints planned actions without changing partitions, LVM, or filesystems.",
+        "-h or --help: prints usage information."
+      ],
+      "requirements": [
+        "Ubuntu with an expanded underlying disk and a supported root filesystem: ext4, XFS, or single-device btrfs.",
+        "Run as root or with sudo, including for dry-run.",
+        "util-linux and standard shell tools; cloud-guest-utils (growpart) for partition growth.",
+        "e2fsprogs for ext4, xfsprogs for XFS, or btrfs-progs for btrfs; lvm2 for LVM root volumes.",
+        "Root must use a plain disk/partition or a single-PV LVM volume group; LUKS/dm-crypt, RAID, ZFS, and complex layouts are unsupported.",
+        "Back up important data before expanding. LVM expansion consumes ALL free extents in the volume group, including existing free space."
+      ],
+      "requiresAdmin": true,
+      "usage": [
+        {
+          "title": "Download and preview changes",
+          "command": "curl -fsSL https://scripts.edi.wang/expand-root.sh -o expand-root.sh\nsudo bash expand-root.sh --dry-run"
+        },
+        {
+          "title": "Expand root with confirmation (after download)",
+          "command": "sudo bash expand-root.sh"
+        },
+        {
+          "title": "Unattended expansion (after download; uses all VG free space)",
+          "command": "sudo bash expand-root.sh --yes"
+        }
+      ]
+    },
+    {
       "name": "setup-azure-data-disk.sh",
       "platform": "Linux",
       "shell": "Bash",
