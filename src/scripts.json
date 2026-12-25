@@ -35,6 +35,31 @@
       ]
     },
     {
+      "name": "CheckEmail.ps1",
+      "platform": "Windows",
+      "shell": "PowerShell",
+      "path": "CheckEmail.ps1",
+      "description": "Checks how the preferred MX server responds to SMTP RCPT TO for each email address without sending a message. Acceptance does not prove that the mailbox exists.",
+      "parameters": [
+        "Addresses: one or more email addresses to check (required)."
+      ],
+      "requirements": [
+        "Windows PowerShell 5.1 or PowerShell 7 on Windows with Resolve-DnsName.",
+        "Outbound TCP port 25 access. The SMTP session sends the address in plain text."
+      ],
+      "requiresAdmin": false,
+      "usage": [
+        {
+          "title": "Check an address",
+          "command": "& ([scriptblock]::Create((irm https://scripts.edi.wang/CheckEmail.ps1))) -Addresses 'user@example.com'"
+        },
+        {
+          "title": "Check multiple addresses",
+          "command": "& ([scriptblock]::Create((irm https://scripts.edi.wang/CheckEmail.ps1))) -Addresses 'alice@example.com','bob@example.com'"
+        }
+      ]
+    },
+    {
       "name": "clean-github-action-runs.ps1",
       "platform": "Windows",
       "shell": "PowerShell",
