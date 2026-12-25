@@ -1,22 +1,33 @@
 {
   "schemaVersion": 1,
   "baseUrl": "https://scripts.edi.wang",
+  "categories": [
+    "Azure",
+    "Developer tools",
+    "Web servers",
+    "Networking",
+    "Remote access",
+    "Files & media",
+    "System settings"
+  ],
   "scripts": [
     {
       "name": "Check-AppServiceCertificates.ps1",
+      "title": "Check App Service certificates",
+      "category": "Azure",
+      "icon": "azure",
+      "notice": "Sign in to Azure CLI before running this script.",
       "platform": "Windows",
       "shell": "PowerShell",
       "path": "Check-AppServiceCertificates.ps1",
-      "description": "Checks SSL/TLS certificates configured for Azure App Service across all resource groups in the current Azure subscription, grouping results by expired, expiring soon, and valid status.",
+      "description": "Find expired and expiring TLS certificates across all resource groups in your Azure subscription.",
       "parameters": [
-        "DaysThreshold: number of days treated as expiring soon; default is 30.",
-        "SubscriptionId: optional Azure subscription ID; uses the current subscription when omitted.",
-        "Debug: prints additional diagnostic output."
+        "DaysThreshold: Days until expiry",
+        "SubscriptionId: Azure subscription ID",
+        "Debug: Show diagnostic output"
       ],
       "requirements": [
-        "Azure CLI installed and available as az.",
-        "Authenticated Azure CLI session.",
-        "Permission to list resource groups and App Service SSL settings."
+        "Azure CLI, active sign-in, and permission to list resource groups and read App Service SSL settings."
       ],
       "requiresAdmin": false,
       "usage": [
@@ -26,16 +37,32 @@
         },
         {
           "title": "Custom threshold",
-          "command": "iex \"& { $(irm https://scripts.edi.wang/Check-AppServiceCertificates.ps1) } -DaysThreshold 60\""
+          "command": "iex \"& { $(irm https://scripts.edi.wang/Check-AppServiceCertificates.ps1) } -DaysThreshold 60\"",
+          "input": {
+            "flag": "-DaysThreshold",
+            "label": "Expiry threshold",
+            "unit": "days",
+            "min": 0,
+            "max": 2147483647
+          },
+          "preferred": true
         },
         {
           "title": "Subscription and debug",
           "command": "iex \"& { $(irm https://scripts.edi.wang/Check-AppServiceCertificates.ps1) } -SubscriptionId '<subscription-id>' -Debug\""
         }
-      ]
+      ],
+      "defaults": {
+        "DaysThreshold": 30,
+        "SubscriptionId": "Current",
+        "Debug": "Off"
+      },
+      "noticeType": "info"
     },
     {
       "name": "CheckEmail.ps1",
+      "title": "Check email addresses",
+      "category": "Networking",
       "platform": "Windows",
       "shell": "PowerShell",
       "path": "CheckEmail.ps1",
@@ -61,6 +88,9 @@
     },
     {
       "name": "clean-github-action-runs.ps1",
+      "title": "Delete GitHub Actions runs",
+      "category": "Developer tools",
+      "notice": "This deletes workflow runs from the selected repository.",
       "platform": "Windows",
       "shell": "PowerShell",
       "path": "clean-github-action-runs.ps1",
@@ -88,6 +118,10 @@
     },
     {
       "name": "cleanup-dotnet-build.ps1",
+      "title": "Clean .NET build output",
+      "category": "Developer tools",
+      "icon": "dotnet",
+      "notice": "Preview the files to be deleted before cleaning the target directory.",
       "platform": "Windows",
       "shell": "PowerShell",
       "path": "cleanup-dotnet-build.ps1",
@@ -105,16 +139,21 @@
         },
         {
           "title": "Preview",
-          "command": "iex \"& { $(irm https://scripts.edi.wang/cleanup-dotnet-build.ps1) } -Root 'D:\\Projects\\MyApp' -WhatIf\""
+          "command": "iex \"& { $(irm https://scripts.edi.wang/cleanup-dotnet-build.ps1) } -Root 'D:\\Projects\\MyApp' -WhatIf\"",
+          "preferred": true
         },
         {
           "title": "Target path",
           "command": "iex \"& { $(irm https://scripts.edi.wang/cleanup-dotnet-build.ps1) } -Root 'D:\\Projects\\MyApp'\""
         }
-      ]
+      ],
+      "order": 3
     },
     {
       "name": "Convert-Mov-To-MP4.ps1",
+      "title": "Convert MOV to MP4",
+      "category": "Files & media",
+      "notice": "Each original MOV file is deleted after successful conversion.",
       "platform": "Windows",
       "shell": "PowerShell",
       "path": "Convert-Mov-To-MP4.ps1",
@@ -134,6 +173,8 @@
     },
     {
       "name": "audit-ssh-login.sh",
+      "title": "Audit SSH logins",
+      "category": "Remote access",
       "platform": "Linux",
       "shell": "Bash",
       "path": "audit-ssh-login.sh",
@@ -159,11 +200,21 @@
         },
         {
           "title": "Audit last 7 days",
-          "command": "curl -fsSL https://scripts.edi.wang/audit-ssh-login.sh | bash -s -- --since \"7 days ago\" --top 20"
+          "command": "curl -fsSL https://scripts.edi.wang/audit-ssh-login.sh | bash -s -- --since \"7 days ago\" --top 20",
+          "input": {
+            "flag": "--top",
+            "label": "Rows per table",
+            "min": 1
+          }
         },
         {
           "title": "Read auth log files with sudo",
-          "command": "curl -fsSL https://scripts.edi.wang/audit-ssh-login.sh | sudo bash -s -- --source file --lines 50000"
+          "command": "curl -fsSL https://scripts.edi.wang/audit-ssh-login.sh | sudo bash -s -- --source file --lines 50000",
+          "input": {
+            "flag": "--lines",
+            "label": "Log lines",
+            "min": 1
+          }
         },
         {
           "title": "Audit exported log file",
@@ -177,6 +228,9 @@
     },
     {
       "name": "change-ssh-port.sh",
+      "title": "Change SSH port",
+      "category": "Remote access",
+      "notice": "Allow the new port in your firewall and cloud security rules first.",
       "platform": "Linux",
       "shell": "Bash",
       "path": "change-ssh-port.sh",
@@ -199,16 +253,26 @@
         },
         {
           "title": "Set custom port",
-          "command": "curl -fsSL https://scripts.edi.wang/change-ssh-port.sh | sudo bash -s -- --port 2222"
+          "command": "curl -fsSL https://scripts.edi.wang/change-ssh-port.sh | sudo bash -s -- --port 2222",
+          "input": {
+            "flag": "--port",
+            "label": "SSH port",
+            "min": 1,
+            "max": 65535
+          }
         },
         {
           "title": "Preview changes",
-          "command": "curl -fsSL https://scripts.edi.wang/change-ssh-port.sh | sudo bash -s -- --dry-run"
+          "command": "curl -fsSL https://scripts.edi.wang/change-ssh-port.sh | sudo bash -s -- --dry-run",
+          "preferred": true
         }
       ]
     },
     {
       "name": "config-no-sudo-password.sh",
+      "title": "Configure passwordless sudo",
+      "category": "System settings",
+      "notice": "Limit passwordless access to the commands you need.",
       "platform": "Linux",
       "shell": "Bash",
       "path": "config-no-sudo-password.sh",
@@ -242,12 +306,15 @@
         },
         {
           "title": "Preview changes",
-          "command": "curl -fsSL https://scripts.edi.wang/config-no-sudo-password.sh | bash -s -- --dry-run"
+          "command": "curl -fsSL https://scripts.edi.wang/config-no-sudo-password.sh | bash -s -- --dry-run",
+          "preferred": true
         }
       ]
     },
     {
       "name": "disable-telemetry.sh",
+      "title": "Disable Ubuntu telemetry",
+      "category": "System settings",
       "platform": "Linux",
       "shell": "Bash",
       "path": "disable-telemetry.sh",
@@ -271,7 +338,8 @@
         },
         {
           "title": "Preview changes",
-          "command": "curl -fsSL https://scripts.edi.wang/disable-telemetry.sh | sudo bash -s -- --dry-run"
+          "command": "curl -fsSL https://scripts.edi.wang/disable-telemetry.sh | sudo bash -s -- --dry-run",
+          "preferred": true
         },
         {
           "title": "Disable and purge telemetry packages",
@@ -285,6 +353,8 @@
     },
     {
       "name": "enable-bbr.sh",
+      "title": "Enable TCP BBR",
+      "category": "Networking",
       "platform": "Linux",
       "shell": "Bash",
       "path": "enable-bbr.sh",
@@ -305,7 +375,8 @@
         },
         {
           "title": "Preview changes",
-          "command": "curl -fsSL https://scripts.edi.wang/enable-bbr.sh | sudo bash -s -- --dry-run"
+          "command": "curl -fsSL https://scripts.edi.wang/enable-bbr.sh | sudo bash -s -- --dry-run",
+          "preferred": true
         },
         {
           "title": "Verify",
@@ -315,6 +386,9 @@
     },
     {
       "name": "expand-root.sh",
+      "title": "Expand the root filesystem",
+      "category": "System settings",
+      "notice": "Review the disk layout and back up your data before expanding.",
       "platform": "Linux",
       "shell": "Bash",
       "path": "expand-root.sh",
@@ -336,7 +410,8 @@
       "usage": [
         {
           "title": "Download and preview changes",
-          "command": "curl -fsSL https://scripts.edi.wang/expand-root.sh -o expand-root.sh\nsudo bash expand-root.sh --dry-run"
+          "command": "curl -fsSL https://scripts.edi.wang/expand-root.sh -o expand-root.sh\nsudo bash expand-root.sh --dry-run",
+          "preferred": true
         },
         {
           "title": "Expand root with confirmation (after download)",
@@ -350,6 +425,10 @@
     },
     {
       "name": "setup-azure-data-disk.sh",
+      "title": "Set up an Azure data disk",
+      "category": "Azure",
+      "icon": "azure",
+      "notice": "Verify the target disk before creating a partition and filesystem.",
       "platform": "Linux",
       "shell": "Bash",
       "path": "setup-azure-data-disk.sh",
@@ -383,12 +462,15 @@
         },
         {
           "title": "Preview changes",
-          "command": "curl -fsSL https://scripts.edi.wang/setup-azure-data-disk.sh | bash -s -- --dry-run"
+          "command": "curl -fsSL https://scripts.edi.wang/setup-azure-data-disk.sh | bash -s -- --dry-run",
+          "preferred": true
         }
       ]
     },
     {
       "name": "setup-caddy-reverse-proxy.sh",
+      "title": "Set up a Caddy reverse proxy",
+      "category": "Web servers",
       "platform": "Linux",
       "shell": "Bash",
       "path": "setup-caddy-reverse-proxy.sh",
@@ -412,7 +494,8 @@
       "usage": [
         {
           "title": "Preview reverse proxy setup",
-          "command": "curl -fsSL https://scripts.edi.wang/setup-caddy-reverse-proxy.sh | sudo bash -s -- --domain example.com --upstream http://127.0.0.1:5000 --dry-run"
+          "command": "curl -fsSL https://scripts.edi.wang/setup-caddy-reverse-proxy.sh | sudo bash -s -- --domain example.com --upstream http://127.0.0.1:5000 --dry-run",
+          "preferred": true
         },
         {
           "title": "Configure reverse proxy",
@@ -430,6 +513,9 @@
     },
     {
       "name": "setup-docker.sh",
+      "title": "Install Docker",
+      "category": "Developer tools",
+      "icon": "docker",
       "platform": "Linux",
       "shell": "Bash",
       "path": "setup-docker.sh",
@@ -463,12 +549,17 @@
         },
         {
           "title": "Preview changes",
-          "command": "curl -fsSL https://scripts.edi.wang/setup-docker.sh | bash -s -- --dry-run --with-update-compose"
+          "command": "curl -fsSL https://scripts.edi.wang/setup-docker.sh | bash -s -- --dry-run --with-update-compose",
+          "preferred": true
         }
-      ]
+      ],
+      "order": 1
     },
     {
       "name": "setup-nodejs.sh",
+      "title": "Install Node.js",
+      "category": "Developer tools",
+      "icon": "node",
       "platform": "Linux",
       "shell": "Bash",
       "path": "setup-nodejs.sh",
@@ -491,16 +582,25 @@
         },
         {
           "title": "Install a different major version",
-          "command": "curl -fsSL https://scripts.edi.wang/setup-nodejs.sh | sudo bash -s -- --node-major 22"
+          "command": "curl -fsSL https://scripts.edi.wang/setup-nodejs.sh | sudo bash -s -- --node-major 22",
+          "input": {
+            "flag": "--node-major",
+            "label": "Major version",
+            "min": 1
+          }
         },
         {
           "title": "Preview changes",
-          "command": "curl -fsSL https://scripts.edi.wang/setup-nodejs.sh | bash -s -- --dry-run"
+          "command": "curl -fsSL https://scripts.edi.wang/setup-nodejs.sh | bash -s -- --dry-run",
+          "preferred": true
         }
-      ]
+      ],
+      "order": 2
     },
     {
       "name": "setup-timezone-ntp.sh",
+      "title": "Configure time zone and NTP",
+      "category": "System settings",
       "platform": "Linux",
       "shell": "Bash",
       "path": "setup-timezone-ntp.sh",
@@ -537,12 +637,15 @@
         },
         {
           "title": "Preview changes",
-          "command": "curl -fsSL https://scripts.edi.wang/setup-timezone-ntp.sh | bash -s -- --timezone UTC --dry-run"
+          "command": "curl -fsSL https://scripts.edi.wang/setup-timezone-ntp.sh | bash -s -- --timezone UTC --dry-run",
+          "preferred": true
         }
       ]
     },
     {
       "name": "temp.sh",
+      "title": "Monitor hardware temperatures",
+      "category": "System settings",
       "platform": "Linux",
       "shell": "Bash",
       "path": "temp.sh",
@@ -583,6 +686,8 @@
     },
     {
       "name": "Enable-SQLExpress-Remote.ps1",
+      "title": "Enable SQL Express remote access",
+      "category": "Remote access",
       "platform": "Windows",
       "shell": "PowerShell",
       "path": "Enable-SQLExpress-Remote.ps1",
@@ -607,6 +712,9 @@
     },
     {
       "name": "Export-WiFi-Password.ps1",
+      "title": "Export Wi-Fi passwords",
+      "category": "Networking",
+      "notice": "The output file contains sensitive Wi-Fi credentials.",
       "platform": "Windows",
       "shell": "PowerShell",
       "path": "Export-WiFi-Password.ps1",
@@ -631,6 +739,8 @@
     },
     {
       "name": "New-GitSshKey.ps1",
+      "title": "Generate a Git SSH key",
+      "category": "Remote access",
       "platform": "Windows",
       "shell": "PowerShell",
       "path": "New-GitSshKey.ps1",
@@ -670,6 +780,8 @@
     },
     {
       "name": "Fix-WiFiDirectDNS.ps1",
+      "title": "Fix Wi-Fi Direct DNS",
+      "category": "Networking",
       "platform": "Windows",
       "shell": "PowerShell",
       "path": "Fix-WiFiDirectDNS.ps1",
@@ -701,12 +813,16 @@
         },
         {
           "title": "Preview changes",
-          "command": "iex \"& { $(irm https://scripts.edi.wang/Fix-WiFiDirectDNS.ps1) } -WhatIf\""
+          "command": "iex \"& { $(irm https://scripts.edi.wang/Fix-WiFiDirectDNS.ps1) } -WhatIf\"",
+          "preferred": true
         }
       ]
     },
     {
       "name": "Set-RdpPort.ps1",
+      "title": "Change Remote Desktop port",
+      "category": "Remote access",
+      "notice": "Allow the new port in your network security rules before reconnecting.",
       "platform": "Windows",
       "shell": "PowerShell",
       "path": "Set-RdpPort.ps1",
@@ -722,16 +838,30 @@
       "usage": [
         {
           "title": "Set port",
-          "command": "iex \"& { $(irm https://scripts.edi.wang/Set-RdpPort.ps1) } -NewPort 3390\""
+          "command": "iex \"& { $(irm https://scripts.edi.wang/Set-RdpPort.ps1) } -NewPort 3390\"",
+          "input": {
+            "flag": "-NewPort",
+            "label": "Remote Desktop port",
+            "min": 1,
+            "max": 65535
+          }
         },
         {
           "title": "Client connection",
-          "command": "<server-ip>:3390"
+          "command": "<server-ip>:3390",
+          "input": {
+            "flag": ":",
+            "label": "Remote Desktop port",
+            "min": 1,
+            "max": 65535
+          }
         }
       ]
     },
     {
       "name": "Setup-ARR.ps1",
+      "title": "Install IIS Application Request Routing",
+      "category": "Web servers",
       "platform": "Windows",
       "shell": "PowerShell",
       "path": "Setup-ARR.ps1",
@@ -752,6 +882,8 @@
     },
     {
       "name": "Setup-IIS-WS.ps1",
+      "title": "Install IIS features",
+      "category": "Web servers",
       "platform": "Windows",
       "shell": "PowerShell",
       "path": "Setup-IIS-WS.ps1",
@@ -771,6 +903,8 @@
     },
     {
       "name": "Setup-SSH-WS-PS7.ps1",
+      "title": "Set up OpenSSH",
+      "category": "Remote access",
       "platform": "Windows",
       "shell": "PowerShell",
       "path": "Setup-SSH-WS-PS7.ps1",
@@ -791,6 +925,8 @@
     },
     {
       "name": "Setup-URL-Rewrite.ps1",
+      "title": "Install IIS URL Rewrite",
+      "category": "Web servers",
       "platform": "Windows",
       "shell": "PowerShell",
       "path": "Setup-URL-Rewrite.ps1",
@@ -811,6 +947,8 @@
     },
     {
       "name": "UWP-Pass-Proxy.ps1",
+      "title": "Enable UWP loopback",
+      "category": "Networking",
       "platform": "Windows",
       "shell": "PowerShell",
       "path": "UWP-Pass-Proxy.ps1",
