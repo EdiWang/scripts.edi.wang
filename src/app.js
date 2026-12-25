@@ -63,6 +63,7 @@ function filter() {
     drawList();
     if (!selected || selected !== current) select(selected);
     else markSelection();
+    updateUrl();
 }
 
 function drawList() {
@@ -101,6 +102,7 @@ function drawList() {
             row.append(icon(s.icon || "terminal"), label);
             row.onclick = () => {
                 select(s);
+                updateUrl(true);
                 if (tablet.matches) $("#detail").focus({preventScroll: true});
             };
             group.append(row);
@@ -155,7 +157,10 @@ function select(script, index, value) {
     $("#requirements").hidden = !script.requirements.length;
     $("ul").replaceChildren(...script.requirements.map(item => element("li", item)));
     const chosen = script.usage[index] || script.usage.find(u => u.preferred) || script.usage[0];
-    $("#usage").replaceChildren(...script.usage.map(u => button(u.title, u === chosen, () => showUsage(u))));
+    $("#usage").replaceChildren(...script.usage.map(u => button(u.title, u === chosen, () => {
+        showUsage(u);
+        updateUrl(true);
+    })));
     showUsage(chosen, value);
 }
 
@@ -226,16 +231,33 @@ async function copy(text, message, script) {
     feedbackTimer = setTimeout(() => $("#feedback").textContent = "", 2200);
 }
 
+// Only explicit selections add history entries. Typing replaces the current URL.
+function updateUrl(push = false) {
+    const url = new URL(location.href);
+    url.hash = current ? new URLSearchParams({
+        script: current.name,
+        usage: current.usage.indexOf(usage),
+        ...(usage.input && !$("#share").disabled ? { value: numeric.value } : {})
+    }) : "";
+    if (url.href === location.href) return;
+    if (push) history.pushState(null, "", url);
+    else history.replaceState(null, "", url);
+}
+
 function openLink() {
     const params = new URLSearchParams(location.hash.slice(1));
-    const script = scripts.find(s => s.name === params.get("script"));
-    if (!script) return;
+    const script = scripts.find(s => s.name === params.get("script")) || scripts[0];
     query.value = collection = "";
     platform = "All";
     updatePlatforms();
+    if (!script) return filter();
+    results = scripts;
     expanded.add(script.category);
-    filter();
-    select(script, Number(params.get("usage")), params.get("value"));
+    drawList();
+    usage = null;
+    const index = params.has("usage") ? Number(params.get("usage")) : undefined;
+    select(script, index, params.get("value"));
+    if (location.hash) updateUrl();
     list.querySelector('[aria-current="true"]').scrollIntoView({block:"nearest"});
 }
 
@@ -324,16 +346,16 @@ async function init() {
     };
     $("#copy").onclick = () => copy($("#command").textContent, "Copied", current);
     $("#share").onclick = () => {
-        const url = new URL(location.href);
-        url.hash = new URLSearchParams({script:current.name, usage:current.usage.indexOf(usage),
-            ...(usage.input ? {value:numeric.value} : {})});
-        copy(url.href, "Link copied");
+        updateUrl();
+        copy(location.href, "Link copied");
     };
-    numeric.oninput = preview;
+    numeric.oninput = () => {
+        preview();
+        updateUrl();
+    };
     query.oninput = filter;
     document.addEventListener("keydown", keyboard);
     window.onhashchange = openLink;
-    filter();
     openLink();
 }
 
